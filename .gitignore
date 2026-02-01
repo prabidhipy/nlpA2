@@ -1,0 +1,20 @@
+*.pt
+*.pth
+*.bin
+*.pkl
+
+# Virtual environment & build files
+nlu-a2/
+venv/
+.venv/
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+*.egg-info/
+dist/
+build/
+
+# macOS junk
+.DS_Storenlu-a2/
+*.pt
+*.pth

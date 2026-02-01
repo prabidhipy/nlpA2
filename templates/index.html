@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Folktales Language Model</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 40px; background: #f9f9f9; }
+        h1 { color: #333; }
+        .container { max-width: 800px; margin: auto; background: white; padding: 30px; border-radius: 10px; box-shadow: 0 0 15px rgba(0,0,0,0.1); }
+        textarea, input[type="text"] { width: 100%; padding: 12px; margin: 10px 0; border: 1px solid #ccc; border-radius: 5px; font-size: 16px; }
+        button { background: #4CAF50; color: white; padding: 12px 20px; border: none; border-radius: 5px; cursor: pointer; font-size: 16px; }
+        button:hover { background: #45a049; }
+        .output { margin-top: 30px; padding: 20px; background: #f0f8ff; border-left: 5px solid #4CAF50; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Folktales Story Generator</h1>
+        <p>Enter a beginning of a story and the model will continue it in folklore style.</p>
+        
+        <form method="POST">
+            <input type="text" name="prompt" placeholder="e.g. Once upon a time, there was a brave warrior who..." 
+                   value="{{ prompt }}" required>
+            <button type="submit">Generate Continuation</button>
+        </form>
+
+        {% if generated_text %}
+        <div class="output">
+            <h3>Generated story:</h3>
+            <p><strong>Prompt:</strong> {{ prompt }}</p>
+            <p><strong>Continuation:</strong> {{ generated_text }}</p>
+        </div>
+        {% endif %}
+    </div>
+</body>
+</html>
